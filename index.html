@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicio Social CETis 128</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef4f8;
+            color: #243447;
+        }
+
+        @keyframes bajaranimacion {
+            0% {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes subiranimacion {
+            0% {
+                opacity: 0;
+                transform: translateY(25px) scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes fondoanimacion {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        header {
+            background: linear-gradient(120deg, #791706, #e63600, #a01414);
+            background-size: 200% 200%;
+            color: white;
+            text-align: center;
+            padding: 25px 5px;
+            animation: fondoanimacion 8s ease infinite;
+        }
+
+        header h1, header p {
+            animation: bajaranimacion 0.7s ease-out forwards;
+        }
+
+        .laminas {
+            width: 90%;
+            max-width: 1100px;
+            margin: 25px auto;
+        }
+
+        .lamina {
+            background: white;
+            border: 4px solid #e00808;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px #0002;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: subiranimacion 0.6s ease-out forwards;
+            transition: box-shadow 0.25s ease, transform 0.25s ease;
+        }
+
+        .lamina:hover {
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+        }
+
+        .menuh {
+            background: #ff0000;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .menuh a {
+            position: relative;
+            color: white;
+            text-decoration: none;
+            padding: 16px 20px;
+            transition: background-color 0.25s ease, opacity 0.25s ease;
+        }
+
+        .menuh a::after {
+            content: "";
+            position: absolute;
+            left: 18px;
+            right: 18px;
+            bottom: 8px;
+            height: 2px;
+            background: #fff;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.25s ease;
+        }
+
+        .menuh a:hover {
+            background: #a01414;
+            opacity: 0.9;
+        }
+
+        .menuh a:hover::after {
+            transform: scaleX(1);
+        }
+
+        input, select, textarea {
+            padding: 10px 12px;
+            border: 2px solid #d09494;
+            border-radius: 8px;
+            font-size: 15px;
+            width: 100%;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #e00d0d;
+            box-shadow: 0 0 0 2px rgba(58, 2, 2, 0.14);
+        }
+
+        button {
+            background: #791706;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: background-color 0.25s ease, transform 0.15s ease;
+        }
+
+        button:hover {
+            background: #c81d11;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+        .video-yt {
+     width: 100%;
+     max-width: 650px;
+     aspect-ratio: 16 / 9;
+     height: auto;
+     border: 3px solid #e00808;
+     border-radius: 10px;
+     display: block;
+     margin: 15px auto;
+        }
+          .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      padding: 16px;
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
+      border: 2px solid black;
+    }   
+    .galeria img:hover {
+    opacity: 0.82; 
+    transform: scale(1.02);
+} 
+    table th, table td{
+    border:2px solid #a80808;
+    padding:12px;
+}
+    </style>
+</head>
+<body>
+    
+    <section id="inicio">
+        <header>
+            <h1 style="font-size: 40px;">Servicio Social CETis 128</h1><br>
+            <p style="font-size: 15px; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;">¡Todo lo que necesitas saber sobre tu servicio social!</p>
+        </header>
+    </section>
+
+    <nav class="menuh">
+        <a href="#inicio">Inicio</a>
+        <a href="#Requisitos">Requisitos</a>
+        <a href="#Formulario">Formulario</a>
+        <a href="#Video">Video</a>
+        <a href="#Galeria">Galería</a>
+    </nav><br>
+   <div class="laminas">
+ <div class="lamina"> <h2>Bienvenidos</h2>
+
+    <p>
+        El servicio social es una actividad que permite a los
+        estudiantes del CETis 128 poner en práctica sus
+        conocimientos, desarrollar habilidades y ayudar a la
+        sociedad mediante diferentes actividades.
+    </p>
+
+    <br></div>
+    <section id="Requisitos">
+     <div class="lamina">
+        <h1>Requisitos</h1> <br>
+          <table>
+        <tr>
+            <th>Requisito</th>
+            <th>Información</th>
+        </tr>
+        <tr>
+            <td>Obligatorio para</td>
+            <td>Obtener tu título profesional. Se inicia en el 5to semestre con el 70% de créditos aprobados.</td>
+        </tr>
+        <tr>
+            <td>Duración mínima</td>
+            <td>6 meses</td>
+        </tr>
+        <tr>
+            <td>Total mínimo</td>
+            <td>480 horas</td>
+        </tr>
+        <tr>
+            <td>¿Dónde realizarlo?</td>
+            <td>Solo en instituciones de gobierno, NO en instituciones privadas.</td>
+        </tr>
+    </table>
+     </div>
+     </section>
+ <section>
+        <div class="lamina" id="Formulario">
+            <form id="formServicioSocial" method="post">
+                <h1>Formulario Servicio Social</h1><br>
+                <label>Nombre completo:</label>
+                <input type="text" id="nombre" placeholder="Escribe tu nombre" required><br><br>
+
+                <label>Número de control:</label>
+                <input type="text" id="numControl" placeholder="Número de control" required><br><br>
+
+                <label>Especialidad:</label>
+                <select id="especialidad" required>
+                    <option value="">Selecciona tu especialidad</option>
+                    <option>Programacion</option>
+                    <option>Construccion</option>
+                    <option>Comercio</option>
+                    <option>Electrónica</option>
+                    <option>Produccion</option>
+                    <option>ARH</option>
+                </select><br><br>
+
+                <label>Correo electrónico:</label>
+                <input type="email" id="correo" placeholder="ejemplo@gmail.com" required><br><br>
+
+                <label>¿En qué actividad te gustaría participar?</label>
+                <select id="actividad" required>
+                    <option value="">Selecciona una actividad</option>
+                    <option>Apoyo educativo</option>
+                    <option>Cuidado ambiental</option>
+                    <option>Apoyo tecnológico</option>
+                    <option>Apoyo comunitario</option>
+                    <option>Apoyo escolar</option>
+                    <option>Campañas de salud</option>
+                </select><br><br>
+
+                <label>¿Por qué te interesa realizar servicio social?</label>
+                <textarea id="interes" rows="2" placeholder="Escribe tu respuesta..."></textarea><br><br>
+
+                <button type="submit">Enviar</button>
+                <button type="reset">Limpiar</button>
+            </form>
+        </div>
+        </section>
+
+<div class="lamina" id="laminaResultado" style="display: none;">
+    <div id="resultado"></div>
+</div>
+
+<div class="lamina" id="Video">
+    <h2>Video informativo</h2>
+   <iframe
+  class="video-yt"
+  src="https://www.youtube.com/embed/Z38ElRO0vss"
+  title="Video de YouTube"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  referrerpolicy="strict-origin-when-cross-origin"
+  allowfullscreen>
+</iframe>
+</div>
+<div class="lamina" id="Galeria">
+    <h2>Imagenes Relacionadas</h2>
+    <div class="galeria">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNm1hBYdQ9AYWmuUDcFJZkij7zg_2pKvZAPdp3642vsA&s=10" alt="Feria de Servicio Social">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtKwC77DhKh4c-bSL1OJUba40bwj3jpVNfd7_yLxamgg&s=10" alt="Logo DGETI">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtXmJljE2YqFy6WXdC3O73Z4L0ZSYbDy3DFauTqzS3UQ&s=10" alt="Servicio Social Anuncio">
+    </div>
+
+
+</div>
+
+    </div>
+
+<script>
+    const form = document.getElementById("formServicioSocial");
+    const laminaResultado = document.getElementById("laminaResultado");
+    const resultado = document.getElementById("resultado");
+
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const nombre = document.getElementById("nombre").value;
+        const numControl = document.getElementById("numControl").value;
+        const especialidad = document.getElementById("especialidad").value;
+        const correo = document.getElementById("correo").value;
+        const actividad = document.getElementById("actividad").value;
+        const interes = document.getElementById("interes").value;
+
+        laminaResultado.style.display = "block";
+        resultado.innerHTML = `
+            <h3>Datos enviados:</h3>
+            <p>Nombre: ${nombre}</p>
+            <p>Número de control: ${numControl}</p>
+            <p>Especialidad: ${especialidad}</p>
+            <p>Correo: ${correo}</p>
+            <p>Actividad: ${actividad}</p>
+            <p>Interés: ${interes}</p>
+        `;
+    });
+
+    form.addEventListener("reset", function () {
+        laminaResultado.style.display = "none";
+        resultado.innerHTML = "";
+    });
+</script>
+</body>
+</html>
